@@ -28,7 +28,7 @@ export const createNote = async (req, res) => {
   res.status(201).json(note);
 };
 
-// DELETE /notes/:noteId
+
 export const deleteNote = async (req, res) => {
   const { noteId } = req.params;
 
@@ -45,14 +45,10 @@ export const deleteNote = async (req, res) => {
 export const updateNote = async (req, res) => {
   const { noteId } = req.params;
 
-  const updatedNote = await Note.findByIdAndUpdate(
-    noteId,
-    req.body,
+  const updatedNote = await Note.findByIdAndUpdate(noteId,req.body,
     {
-      new: true,
-      runValidators: true,
-    },
-  );
+      returnDocument: 'after',
+    });
 
   if (!updatedNote) {
     throw createHttpError(404, 'Note not found');
